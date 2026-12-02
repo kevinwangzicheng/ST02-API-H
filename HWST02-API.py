@@ -1,16 +1,12 @@
-'''
-Name:        Kevin Wang
-Course:      Python
-Assignment:  HWST2-API
-Description: Looks up Pokemon by name using PokeAPI (https://pokeapi.co),
-             stores the results in a 2D list, and prints a formatted report.
-'''
+
+##Kevin Wang
+
 
 import requests
 
-# -----------------------------
+
 # Constants
-# -----------------------------
+
 BASE_URL = 'https://pokeapi.co/api/v2/pokemon/'
 TIMEOUT = 10            # seconds to wait for the API
 REPORT_WIDTH = 60
@@ -19,9 +15,9 @@ REPORT_WIDTH = 60
 def get_pokemon(name):
     '''Call the API for one Pokemon. Return a row (list) or None on failure.'''
 
-    # -----------------------------
+
     # Call the API
-    # -----------------------------
+
     url = BASE_URL + name
     try:
         response = requests.get(url, timeout=TIMEOUT)
@@ -29,9 +25,9 @@ def get_pokemon(name):
         print('Could not connect to the API. Check your internet connection.')
         return None
 
-    # -----------------------------
+
     # Check the status code
-    # -----------------------------
+
     if response.status_code == 404:
         print(f'"{name}" was not found (404). Check the spelling and try again.')
         return None
@@ -39,14 +35,14 @@ def get_pokemon(name):
         print(f'The API returned an error (status {response.status_code}). Try again later.')
         return None
 
-    # -----------------------------
+
     # Convert the payload to a dict
-    # -----------------------------
+
     data = response.json()
 
-    # -----------------------------
+
     # Consume the payload
-    # -----------------------------
+
     poke_name = data['name'].title()
     poke_id = data['id']
     height_m = data['height'] / 10      # API gives decimeters
